@@ -9,6 +9,8 @@ function App() {
   const [pageSize, setPageSize] = useState(5)
   const [sort, setSort] = useState<TitleSort>('title_asc')
   const [totalPages, setTotalPages] = useState(1)
+  const [categories, setCategories] = useState<string[]>([])
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -17,9 +19,10 @@ function App() {
       try {
         setLoading(true)
         setError('')
-        const data = await fetchBooks(page, pageSize, sort)
+        const data = await fetchBooks(page, pageSize, sort, selectedCategories)
         setBooks(data.books)
         setTotalPages(Math.max(data.totalPages, 1))
+        setCategories(data.categories)
       } catch {
         setError('Could not load books from the API. Make sure the backend is running.')
       } finally {
@@ -28,7 +31,7 @@ function App() {
     }
 
     void loadBooks()
-  }, [page, pageSize, sort])
+  }, [page, pageSize, sort, selectedCategories])
 
   const pageNumbers = useMemo(() => {
     const maxVisiblePages = 5
@@ -51,12 +54,41 @@ function App() {
     setPage(1)
   }
 
+  const handleCategoryToggle = (category: string) => {
+    setSelectedCategories((current) =>
+      current.includes(category)
+        ? current.filter((selectedCategory) => selectedCategory !== category)
+        : [...current, category]
+    )
+    setPage(1)
+  }
+
   return (
     <main className="container py-5 bookstore-page">
-      <div className="row justify-content-center">
-        <div className="col-lg-9">
-          <h1 className="text-center mb-4 fw-semibold page-title">Online Bookstore</h1>
+      <h1 className="text-center mb-4 fw-semibold page-title">Online Bookstore</h1>
 
+      <div className="row g-4">
+        <aside className="col-lg-3">
+          <div className="category-filter-panel">
+            <p className="mb-2 fw-semibold">Categories</p>
+            <div className="d-flex flex-column gap-2">
+              {categories.map((category) => (
+                <label key={category} className="form-check m-0 category-check-item">
+                  <input
+                    className="form-check-input"
+                    type="checkbox"
+                    checked={selectedCategories.includes(category)}
+                    onChange={() => handleCategoryToggle(category)}
+                  />
+                  <span className="form-check-label">{category}</span>
+                </label>
+              ))}
+              {categories.length === 0 ? <span className="small">No categories available.</span> : null}
+            </div>
+          </div>
+        </aside>
+
+        <div className="col-lg-9">
           <div className="d-flex justify-content-end align-items-center gap-3 mb-3 flex-wrap control-row">
             <label className="d-flex align-items-center gap-2">
               <span className="small">Sort by title</span>

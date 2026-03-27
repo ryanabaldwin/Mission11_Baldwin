@@ -16,4 +16,5 @@ export interface BooksResponse {
   page: number
   pageSize: number
   totalPages: number
+  categories: string[]
 }

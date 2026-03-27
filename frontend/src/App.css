@@ -84,3 +84,15 @@
 .results-select {
   width: 80px;
 }
+
+.category-filter-panel {
+  border: 1px solid #475569;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  background-color: rgba(15, 23, 42, 0.35);
+}
+
+.category-filter-panel p,
+.category-check-item .form-check-label {
+  color: #e5e7eb;
+}
