@@ -96,3 +96,69 @@
 .category-check-item .form-check-label {
   color: #e5e7eb;
 }
+
+.cart-summary-button {
+  border: 1px solid #60a5fa;
+  border-radius: 0.5rem;
+  background: rgba(30, 58, 138, 0.45);
+  color: #f8fafc;
+  padding: 0.45rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.cart-summary-button:hover {
+  transform: translateY(-1px);
+  background: rgba(30, 64, 175, 0.58);
+}
+
+.cart-summary-title {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.cart-summary-meta {
+  font-size: 0.8rem;
+}
+
+.add-cart-btn {
+  min-width: 130px;
+}
+
+.cart-shell {
+  border: 1px solid #475569;
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.45);
+  padding: 1rem;
+  max-width: 980px;
+}
+
+.cart-table-wrap {
+  overflow-x: auto;
+}
+
+.cart-table {
+  margin-bottom: 0;
+  color: #e5e7eb;
+}
+
+.cart-table th {
+  color: #ffffff;
+  border-color: #64748b;
+}
+
+.cart-table td {
+  border-color: #475569;
+}
+
+.cart-qty-input {
+  width: 86px;
+}
+
+.continue-shopping-btn {
+  min-width: 180px;
+}
