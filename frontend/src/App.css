@@ -151,5 +151,23 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  cursor: pointer;
   transition:
-    transform 0.15s e
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.cart-summary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0.35rem 0.85rem rgba(96, 165, 250, 0.25);
+}
+
+.cart-summary-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.cart-summary-meta {
+  font-size: 0.8rem;
+  opacity: 0.92;
+}

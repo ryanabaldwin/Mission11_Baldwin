@@ -2857,11 +2857,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/ryanbaldwin/Desktop/Mission11_Baldwin/backend/backend/backend.csproj",
+      "projectUniqueName": "/Users/ryanbaldwin/Desktop/Mission13_Baldwin/Mission11_Baldwin/backend/backend/backend.csproj",
       "projectName": "backend",
-      "projectPath": "/Users/ryanbaldwin/Desktop/Mission11_Baldwin/backend/backend/backend.csproj",
+      "projectPath": "/Users/ryanbaldwin/Desktop/Mission13_Baldwin/Mission11_Baldwin/backend/backend/backend.csproj",
       "packagesPath": "/Users/ryanbaldwin/.nuget/packages/",
-      "outputPath": "/Users/ryanbaldwin/Desktop/Mission11_Baldwin/backend/backend/obj/",
+      "outputPath": "/Users/ryanbaldwin/Desktop/Mission13_Baldwin/Mission11_Baldwin/backend/backend/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/ryanbaldwin/.nuget/NuGet/NuGet.Config"

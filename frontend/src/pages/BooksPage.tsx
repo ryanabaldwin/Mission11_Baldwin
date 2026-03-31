@@ -247,4 +247,17 @@ function BooksPage() {
             <select
               className="form-select form-select-sm results-select"
               value={pageSize}
-              onChange={(event) => handlePageSizeChange(Num
+              onChange={(event) => handlePageSizeChange(Number(event.target.value))}
+            >
+              <option value={5}>5</option>
+              <option value={10}>10</option>
+              <option value={20}>20</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </main>
+  )
+}
+
+export default BooksPage

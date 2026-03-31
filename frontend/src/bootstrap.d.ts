@@ -1,4 +1,8 @@
 declare module 'bootstrap' {
   export class Modal {
     static getInstance(element: Element): Modal | null
-    static getOrCreateI
+    static getOrCreateInstance(element: Element): Modal
+    hide(): void
+    show(): void
+  }
+}

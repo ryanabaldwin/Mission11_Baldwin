@@ -11,4 +11,10 @@ function App() {
       <Routes>
         <Route path="/" element={<BooksPage />} />
         <Route path="/cart" element={<CartPage />} />
-        <Route path=
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
+  )
+}
+
+export default App
