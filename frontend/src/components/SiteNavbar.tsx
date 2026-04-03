@@ -32,6 +32,11 @@ function SiteNavbar() {
               </NavLink>
             </li>
             <li className="nav-item">
+              <NavLink className={navLinkClass} to="/adminbooks">
+                Admin
+              </NavLink>
+            </li>
+            <li className="nav-item">
               <NavLink className={navLinkClass} to="/cart">
                 Cart
                 {totalQuantity > 0 ? (

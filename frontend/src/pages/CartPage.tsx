@@ -82,7 +82,7 @@ function CartPage() {
                         <td>{formatPrice(item.price * item.quantity)}</td>
                         <td>
                           <button
-                            className="btn btn-sm btn-outline-light"
+                            className="btn btn-sm btn-outline-danger"
                             onClick={() => removeFromCart(item.bookId)}
                             type="button"
                           >
