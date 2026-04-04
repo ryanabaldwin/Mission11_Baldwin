@@ -1,5 +1,11 @@
 import type { Book, BooksResponse } from '../types/book'
 
+const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
+
+function apiUrl(path: string): string {
+  return apiBase ? `${apiBase}${path}` : path
+}
+
 export type TitleSort = 'title_asc' | 'title_desc'
 
 export type BooksListSort = TitleSort | 'id_asc'
@@ -19,7 +25,7 @@ export async function fetchBooks(
     params.append('categories', category)
   })
 
-  const response = await fetch(`/api/books?${params.toString()}`)
+  const response = await fetch(apiUrl(`/api/books?${params.toString()}`))
 
   if (!response.ok) {
     throw new Error(`Book API request failed (${response.status})`)
@@ -30,7 +36,7 @@ export async function fetchBooks(
 
 export async function createBook(book: Omit<Book, 'bookId'> & { bookId?: number }): Promise<Book> {
   const payload = { ...book, bookId: book.bookId ?? 0 }
-  const response = await fetch('/api/books', {
+  const response = await fetch(apiUrl('/api/books'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -44,7 +50,7 @@ export async function createBook(book: Omit<Book, 'bookId'> & { bookId?: number 
 }
 
 export async function updateBook(bookId: number, book: Book): Promise<Book> {
-  const response = await fetch(`/api/books/${bookId}`, {
+  const response = await fetch(apiUrl(`/api/books/${bookId}`), {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(book),
@@ -58,7 +64,7 @@ export async function updateBook(bookId: number, book: Book): Promise<Book> {
 }
 
 export async function deleteBook(bookId: number): Promise<void> {
-  const response = await fetch(`/api/books/${bookId}`, {
+  const response = await fetch(apiUrl(`/api/books/${bookId}`), {
     method: 'DELETE',
   })
 
