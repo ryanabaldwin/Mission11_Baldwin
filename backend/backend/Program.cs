@@ -4,10 +4,15 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var (bookstoreConnectionString, bookstoreSqlitePath) = ResolveBookstoreConnectionString(
+    builder.Configuration,
+    builder.Environment.ContentRootPath
+);
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<BookstoreContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("BookstoreConnection")));
+    options.UseSqlite(bookstoreConnectionString));
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(
@@ -22,6 +27,15 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+var startupLogger = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("Startup");
+startupLogger.LogInformation("SQLite database file: {SqlitePath}", bookstoreSqlitePath);
+
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<BookstoreContext>();
+    await db.Database.EnsureCreatedAsync();
+}
 
 if (app.Environment.IsDevelopment())
 {
@@ -120,29 +134,4 @@ app.MapPut(
             existing.PageCount = input.PageCount;
             existing.Price = input.Price;
 
-            await db.SaveChangesAsync();
-            return Results.Ok(existing);
-        }
-    )
-    .WithName("UpdateBook")
-    .WithOpenApi();
-
-app.MapDelete(
-        "/api/books/{bookId:int}",
-        async (int bookId, BookstoreContext db) =>
-        {
-            var existing = await db.Books.FindAsync(bookId);
-            if (existing is null)
-            {
-                return Results.NotFound();
-            }
-
-            db.Books.Remove(existing);
-            await db.SaveChangesAsync();
-            return Results.NoContent();
-        }
-    )
-    .WithName("DeleteBook")
-    .WithOpenApi();
-
-app.Run();
+            await db.SaveChangesAsy
