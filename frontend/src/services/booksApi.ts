@@ -63,12 +63,4 @@ export async function updateBook(bookId: number, book: Book): Promise<Book> {
   return response.json()
 }
 
-export async function deleteBook(bookId: number): Promise<void> {
-  const response = await fetch(apiUrl(`/api/books/${bookId}`), {
-    method: 'DELETE',
-  })
-
-  if (!response.ok) {
-    throw new Error(`Delete book failed (${response.status})`)
-  }
-}
+export async function deleteBook(bookId: number): P
