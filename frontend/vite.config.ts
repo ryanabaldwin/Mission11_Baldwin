@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost:5059',
+        target: 'https://mission13-baldwin-backend-ebegbcg7graqhraa.eastus-01.azurewebsites.net',
         changeOrigin: true,
       },
     },
