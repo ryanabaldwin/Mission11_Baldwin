@@ -1,0 +1,15 @@
+# OS
+.DS_Store
+**/.DS_Store
+
+# .NET backend
+**/bin/
+**/obj/
+**/publish/
+
+# IDE
+**/.idea/
+.vscode/
+
+# Optional: logs
+*.log
